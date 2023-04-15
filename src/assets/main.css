@@ -1,0 +1,12 @@
+body {
+  height: 100vh;
+  margin: 0;
+  background-color: #F7FAFE;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url('./font/Poppins-Regular.ttf');
+}
+
+
