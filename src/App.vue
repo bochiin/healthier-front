@@ -1,11 +1,14 @@
 <script setup>
-  import LoginView from './views/LoginView.vue'
+  import AppProvider from './App-Provider.vue';
+import LoginView from './views/LoginView.vue'
 </script>
 
 <template>
-  <div class="login">
-    <LoginView />
-  </div>
+  <AppProvider>
+    <div class="login">
+      <LoginView />
+    </div>
+  </AppProvider>
 </template>
 
 <style scoped>

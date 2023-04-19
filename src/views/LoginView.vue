@@ -1,13 +1,13 @@
 <template>
     <img :src="logo" class="logo"/>
-        <div class="form">
-            <n-form :ref="formRef"
+    <div class="form">
+        <n-form ref="formRef"
             :model="formModel"
             :rules="rules"
             size="medium"
             label-placement="top">
 
-            <n-grid :span="24" :x-gap="24">
+            <n-grid :span="24" :x-gap="24" y-gap="12">
                 <n-form-item-gi :span="12" label="Nome" path="name">
                     <n-input v-model:value="formModel.name" placeholder="Insira seu nome" />
                 </n-form-item-gi>
@@ -30,9 +30,14 @@
                 </n-form-item-gi>
      
                 <n-gi span="24" style="margin-top: 20px;">
-                    <n-button type="success" color="#134880" size="medium" :block="true">
+                    <n-button type="success" color="#134880" size="medium" :block="true" @click="submitForm">
                         Cadastrar
                     </n-button>
+                    <n-space justify="center" style="margin-top: 20px;">
+                        <n-text depth="1">
+                            Já tem uma conta? <a href="#">Realize Login</a>
+                        </n-text>
+                    </n-space>
                 </n-gi>
 
             </n-grid>
@@ -41,12 +46,16 @@
     
 </template>
 <script setup>
-    import { NForm, NGrid, NGi, NFormItemGi, NInput, NButton } from 'naive-ui' 
+    import { NForm, NGrid, NGi, NFormItemGi, NInput, NButton, NSpace, NText, useMessage } from 'naive-ui' 
     import logo from '../assets/imgs/logo_nome_azul.svg'
     import { ref } from 'vue';
+    import { useUserStore } from '../stores/user-store';
 
     const formRef = ref(null)
-    
+    const message = useMessage();
+    const userStore = useUserStore()
+
+
     let formModel = ref({
         name: null,
         surname: null,
@@ -55,7 +64,67 @@
         confirmPassword: null
     })
 
-    const rules = {}
+    const rules = {
+        name: {
+            required: true,
+            message: "Por favor insira seu nome",
+            trigger: "blur"
+        },
+        surname: {
+            required: true,
+            message: "Por favor insira seu sobrenome",
+            trigger: "blur"
+        },
+        email: {
+            required: true,
+            message: "Por favor insira seu email",
+            trigger: "blur"
+        },
+        password: {
+            required: true,
+            message: "Por favor insira a senha",
+            trigger: "blur"
+        },
+        confirmPassword: {
+            required: true,
+            message: "Por favor confirme a senha",
+            trigger: "blur"
+        },   
+    }
+
+    function submitForm(e) {
+        e.preventDefault()
+
+        formRef.value?.validate(async (errors) => {
+
+            if(errors) {
+                message.error("Campos Inválidos!")
+                return
+            }
+
+            let password = formModel.value.confirmPassword
+            let confirmPassword = formModel.value.confirmPassword
+
+            if(password != confirmPassword) {
+                message.error("As senhas não coincidem")
+                return
+            }
+                
+
+            let json = JSON.stringify(
+                {
+                    name: formModel.value.name,
+                    surname: formModel.value.surname,
+                    email: formModel.value.email,
+                    password: formModel.value.confirmPassword
+                }
+            )
+
+            await userStore.register(json);
+
+            message.success("Cadastrado com sucesso.")     
+        })
+    }
 
 </script>
 
