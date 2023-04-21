@@ -35,7 +35,7 @@
                     </n-button>
                     <n-space justify="center" style="margin-top: 20px;">
                         <n-text depth="1">
-                            Já tem uma conta? <a href="#">Realize Login</a>
+                            Já tem uma conta? <router-link to="/login">Realize Login</router-link>
                         </n-text>
                     </n-space>
                 </n-gi>

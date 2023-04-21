@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { router } from '../router/index'
+import router from '../router/index'
 import { fetchWrapper } from '../helpers/fetchWrapper'
 
 const baseURL = `${import.meta.env.VITE_API_URL}`
@@ -13,7 +13,7 @@ export const useAuthStore = defineStore({
     }),
     actions: {
         async login(email, password) {
-            const user = await fetchWrapper.login(`${baseURL}/login`, { email, password })
+            const user = await fetchWrapper.post(`${baseURL}/login`, { email, password })
             
             // update pinia state
             this.user = user

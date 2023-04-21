@@ -45,7 +45,7 @@ async function handleResponse(response) {
 function authHeader(url) {
     // return auth header with basic auth credentials if user is logged in and request is to the api url
     const { user } = useAuthStore()
-    const isLoggedIn = !!authData?.token
+    const isLoggedIn = !!user
     const isApiUrl = url.startsWith(import.meta.env.VITE_API_URL)
 
     if (isLoggedIn && isApiUrl) 

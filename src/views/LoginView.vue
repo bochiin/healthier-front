@@ -22,7 +22,7 @@
                     </n-button>
                     <n-space justify="center" style="margin-top: 20px;">
                         <n-text depth="1">
-                            Não tem uma conta? <a href="#">Cadastre-se</a>
+                            Não tem uma conta? <router-link to="/register">Cadastre-se</router-link>
                         </n-text>
                     </n-space>
                 </n-gi>
@@ -36,11 +36,10 @@
     import { NForm, NGrid, NGi, NFormItemGi, NInput, NButton, NSpace, NText, useMessage } from 'naive-ui' 
     import logo from '../assets/imgs/logo_nome_azul.svg'
     import { ref } from 'vue';
-    import { useUserStore } from '../stores/user.store';
+    import { useAuthStore } from '../stores/auth.store';
 
     const formRef = ref(null)
     const message = useMessage();
-    const userStore = useUserStore()
 
 
     let formModel = ref({
@@ -71,16 +70,12 @@
                 return
             }
 
-                
+            const authStore = useAuthStore()
 
-            let json = JSON.stringify(
-                {
-                    name: null,
-                    surname: null,
-                    email: formModel.value.email,
-                    password: formModel.value.confirmPassword
-                }
-            )
+            let email = formModel.value.email
+            let password = formModel.value.password
+
+            authStore.login(email, password)
         })
     }
 
