@@ -1,18 +1,17 @@
 <script setup>
   import AppProvider from './App-Provider.vue';
-import LoginView from './views/LoginView.vue'
 </script>
 
 <template>
   <AppProvider>
-    <div class="login">
-      <LoginView />
+    <div class="login-register">
+      <RouterView />
     </div>
   </AppProvider>
 </template>
 
 <style scoped>
-  .login {
+  .login-register {
     text-align: center;
     padding: 7% 30%;
   }

@@ -4,18 +4,10 @@
         <n-form ref="formRef"
             :model="formModel"
             :rules="rules"
-            size="medium"
+            size="large"
             label-placement="top">
 
             <n-grid :span="24" :x-gap="24" y-gap="12">
-                <n-form-item-gi :span="12" label="Nome" path="name">
-                    <n-input v-model:value="formModel.name" placeholder="Insira seu nome" />
-                </n-form-item-gi>
-
-                <n-form-item-gi :span="12" label="Sobrenome" path="surname">
-                    <n-input v-model:value="formModel.surname" placeholder="Insira seu sobrenome" />
-                </n-form-item-gi>
-
                 <n-form-item-gi :span="24" label="E-mail" path="email">
                     <n-input v-model:value="formModel.email" placeholder="Insira seu email" />
                 </n-form-item-gi>
@@ -24,18 +16,13 @@
                     <n-input v-model:value="formModel.password" placeholder="Insira sua senha" type="password"/>
                 </n-form-item-gi>
 
-
-                <n-form-item-gi :span="24" label="Confirmação de senha" path="confirmPassword">
-                    <n-input v-model:value="formModel.confirmPassword" placeholder="Insira a senha novamente" type="password"/>
-                </n-form-item-gi>
-     
                 <n-gi span="24" style="margin-top: 20px;">
                     <n-button type="success" color="#134880" size="medium" :block="true" @click="submitForm">
-                        Cadastrar
+                        Login
                     </n-button>
                     <n-space justify="center" style="margin-top: 20px;">
                         <n-text depth="1">
-                            Já tem uma conta? <a href="#">Realize Login</a>
+                            Não tem uma conta? <a href="#">Cadastre-se</a>
                         </n-text>
                     </n-space>
                 </n-gi>
@@ -49,7 +36,7 @@
     import { NForm, NGrid, NGi, NFormItemGi, NInput, NButton, NSpace, NText, useMessage } from 'naive-ui' 
     import logo from '../assets/imgs/logo_nome_azul.svg'
     import { ref } from 'vue';
-    import { useUserStore } from '../stores/user-store';
+    import { useUserStore } from '../stores/user.store';
 
     const formRef = ref(null)
     const message = useMessage();
@@ -57,24 +44,11 @@
 
 
     let formModel = ref({
-        name: null,
-        surname: null,
         email: null,
         password: null,
-        confirmPassword: null
     })
 
     const rules = {
-        name: {
-            required: true,
-            message: "Por favor insira seu nome",
-            trigger: "blur"
-        },
-        surname: {
-            required: true,
-            message: "Por favor insira seu sobrenome",
-            trigger: "blur"
-        },
         email: {
             required: true,
             message: "Por favor insira seu email",
@@ -84,12 +58,7 @@
             required: true,
             message: "Por favor insira a senha",
             trigger: "blur"
-        },
-        confirmPassword: {
-            required: true,
-            message: "Por favor confirme a senha",
-            trigger: "blur"
-        },   
+        }
     }
 
     function submitForm(e) {
@@ -102,27 +71,16 @@
                 return
             }
 
-            let password = formModel.value.confirmPassword
-            let confirmPassword = formModel.value.confirmPassword
-
-            if(password != confirmPassword) {
-                message.error("As senhas não coincidem")
-                return
-            }
                 
 
             let json = JSON.stringify(
                 {
-                    name: formModel.value.name,
-                    surname: formModel.value.surname,
+                    name: null,
+                    surname: null,
                     email: formModel.value.email,
                     password: formModel.value.confirmPassword
                 }
             )
-
-            await userStore.register(json);
-
-            message.success("Cadastrado com sucesso.")     
         })
     }
 
