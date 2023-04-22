@@ -25,6 +25,9 @@ function request(method) {
 }
 
 async function handleResponse(response) {
+    console.log(response)
+    console.log(response.body)
+
     const isJson = response.headers?.get('content-type')?.includes('application/json');
     const data = isJson ? await response.json() : null;
 

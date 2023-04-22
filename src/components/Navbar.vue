@@ -1,0 +1,63 @@
+<template>
+    <n-layout has-sider style="height: 100%;">
+        <n-layout-sider 
+            bordered 
+            collapse-mode="width" 
+            :collapsed-width="64" 
+            :width="240" 
+            :collapsed="collapsed"
+            show-trigger 
+            @collapse="collapsed = true" 
+            @expand="collapsed = false">
+            <n-menu 
+                v-model:value="activeKey"
+                :collapsed="collapsed" 
+                :collapsed-width="64" 
+                :collapsed-icon-size="22" 
+                :options="menuOptions"/>
+        </n-layout-sider>
+        <n-layout>
+            <span>Content</span>
+        </n-layout>
+    </n-layout>
+</template>
+  
+<script setup>
+import { h, ref } from "vue";
+import { NIcon } from "naive-ui";
+import { HomeOutline, AnalyticsOutline, ChatbubblesOutline, ExitOutline } from "@vicons/ionicons5";
+import { NLayout, NMenu, NLayoutSider } from "naive-ui";
+
+const activeKey = ref(null)
+const collapsed = ref(true)
+
+const menuOptions = [
+    {
+        label: "Home",
+        key: "home",
+        icon: renderIcon(HomeOutline)
+    },
+    {
+        label: "Estatísticas",
+        key: "statistics",
+        icon: renderIcon(AnalyticsOutline)
+    },
+    {
+        label: "Chat",
+        key: "chat",
+        icon: renderIcon(ChatbubblesOutline)
+    },
+    {
+        label: "Sair",
+        key: "logout",
+        icon: renderIcon(ExitOutline)
+    }
+];
+
+
+function renderIcon(icon) {
+    return () => h(NIcon, null, { default: () => h(icon) });
+}
+
+
+</script>
