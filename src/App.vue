@@ -3,9 +3,25 @@ import { useRouter } from 'vue-router';
 import AppProvider from './App-Provider.vue';
 import { useAuthStore } from './stores/auth.store';
 import Navbar from './components/Navbar.vue'
+import { NConfigProvider } from 'naive-ui'
 
 const authStore = useAuthStore()
 const router = useRouter();
+
+/**
+ * Use this for type hints under js file
+ * @type import('naive-ui').GlobalThemeOverrides
+ */
+const themeOverrides = {
+  InternalSelectMenu: {
+    peers: {
+      InternalSelection: {
+        textColor: 'red'
+      }
+    }
+  }
+  // ...
+}
 
 function showLoginScreen() {
   if(!authStore.user)

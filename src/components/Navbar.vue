@@ -1,20 +1,9 @@
 <template>
     <n-layout has-sider style="height: 100%;">
-        <n-layout-sider 
-            bordered 
-            collapse-mode="width" 
-            :collapsed-width="64" 
-            :width="240" 
-            :collapsed="collapsed"
-            show-trigger 
-            @collapse="collapsed = true" 
-            @expand="collapsed = false">
-            <n-menu 
-                v-model:value="activeKey"
-                :collapsed="collapsed" 
-                :collapsed-width="64" 
-                :collapsed-icon-size="22" 
-                :options="menuOptions"/>
+        <n-layout-sider bordered collapse-mode="width" :collapsed-width="64" :width="240" :collapsed="collapsed"
+            show-trigger @collapse="collapsed = true" @expand="collapsed = false">
+            <n-menu v-model:value="activeKey" :collapsed="collapsed" :collapsed-width="64" :collapsed-icon-size="22"
+                :options="menuOptions" :theme-overrides="themeOverrides" />
         </n-layout-sider>
         <n-layout>
             <span>Content</span>
@@ -30,6 +19,17 @@ import { NLayout, NMenu, NLayoutSider } from "naive-ui";
 
 const activeKey = ref(null)
 const collapsed = ref(true)
+
+const themeOverrides = {
+    itemTextColorActive: '#FFFFFF',
+    itemColorActive: '#134880',
+    itemIconColorActive: '#FFFFFF',
+    itemTextColorActiveHover: '#FFFFFF',
+    itemColorActiveHover: '#134880',
+    itemIconColorActiveHover: '#FFFFFF',
+    itemColorActiveCollapsed: '#134880'
+
+}
 
 const menuOptions = [
     {
