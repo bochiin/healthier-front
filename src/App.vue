@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router';
 import AppProvider from './App-Provider.vue';
 import { useAuthStore } from './stores/auth.store';
 import Navbar from './components/Navbar.vue'
-import { NConfigProvider } from 'naive-ui'
+import { NLayout } from 'naive-ui'
 
 const authStore = useAuthStore()
 const router = useRouter();
@@ -38,12 +38,14 @@ showLoginScreen()
     <div v-if="!authStore.user" class="login-register">
       <RouterView />
     </div>
-    <v-else>
-      <div class="app">
-        <Navbar />
-        <RouterView />
-      </div>
-    </v-else>
+    <div v-else class="app">
+      <n-layout has-sider style="height: 100%;">
+        <Navbar />      
+        <n-layout style="background-color: #F7FAFE;">
+          <RouterView/>
+        </n-layout>
+      </n-layout>
+    </div>
   </AppProvider>
 </template>
 

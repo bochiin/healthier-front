@@ -26,7 +26,7 @@ export const useAuthStore = defineStore({
         },
 
         logout() {
-            this.authData = null;
+            this.user = null;
             localStorage.removeItem('user')
             router.push('/login')
         }
