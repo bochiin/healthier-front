@@ -1,18 +1,18 @@
 <template>
-        <n-layout-sider bordered collapse-mode="width" :collapsed-width="64" :width="240" :collapsed="collapsed"
-            show-trigger @collapse="collapsed = true" @expand="collapsed = false">
-            <n-menu v-model:value="activeKey" :collapsed="collapsed" :collapsed-width="64" :collapsed-icon-size="22"
-                :options="menuOptions" :theme-overrides="themeOverrides" />
-        </n-layout-sider>
-      
+    <n-layout-sider bordered collapse-mode="width" :collapsed-width="64" :width="240" :collapsed="collapsed"
+        show-trigger @collapse="collapsed = true" @expand="collapsed = false">
+        <n-menu v-model:value="activeKey" :collapsed="collapsed" :collapsed-width="64" :collapsed-icon-size="22"
+            :options="menuOptions" :theme-overrides="themeOverrides" />
+    </n-layout-sider>  
 </template>
   
 <script setup>
 import { h, ref } from "vue";
 import { NIcon } from "naive-ui";
 import { HomeOutline, AnalyticsOutline, ChatbubblesOutline, SettingsOutline, ExitOutline } from "@vicons/ionicons5";
-import { NLayout, NMenu, NLayoutSider } from "naive-ui";
+import { NMenu, NLayoutSider } from "naive-ui";
 import { useAuthStore } from "../stores/auth.store";
+import { RouterLink } from "vue-router";
 
 const authStore = useAuthStore();
 const activeKey = ref(null)
@@ -31,7 +31,12 @@ const themeOverrides = {
 
 const menuOptions = [
     {
-        label: "Home",
+        label: () => h(
+            RouterLink, {
+                to: '/'
+            },
+            { default: () => 'Home'}
+        ),
         key: "home",
         icon: renderIcon(HomeOutline)
     },
@@ -63,12 +68,8 @@ const menuOptions = [
     }
 ];
 
-
-
-
 function renderIcon(icon) {
     return () => h(NIcon, null, { default: () => h(icon) });
 }
-
 
 </script>

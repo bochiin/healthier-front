@@ -6,6 +6,7 @@ import avatar1 from '../assets/imgs/avatar1.png'
 import avatar2 from '../assets/imgs/avatar2.png'
 import avatar3 from '../assets/imgs/avatar3.png'
 import UserDescription from '../components/UserDescription.vue';
+import { useRouter } from 'vue-router';
 
 const options = [
     {
@@ -24,6 +25,11 @@ const options = [
 ]
 
 const select = ref(null)
+const route = useRouter()
+
+function consultPatient() {
+    route.push("/patientDetail")
+}
 
 </script>
 
@@ -73,7 +79,7 @@ const select = ref(null)
                         </n-space>
 
                         <n-space>
-                            <n-button type="success" color="#134880" size="medium" style="width: 200px;">
+                            <n-button type="success" color="#134880" size="medium" style="width: 200px;" @click="consultPatient()">
                                 Consultar
                             </n-button>                           
                         </n-space>

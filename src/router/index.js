@@ -2,12 +2,14 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import LoginView from '../views/LoginView.vue'
 import RegisterView from '../views/RegisterView.vue'
-import PacientesView from '../views/PacientesView.vue'
+import PatientsView  from '../views/PatientsView.vue'
+import PatientsDetailsView  from '../views/PatientsDetailsView.vue'
+
 
 import { useAuthStore } from '../stores/auth.store';
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes: [
     {
       path: '/login',
@@ -21,8 +23,13 @@ const router = createRouter({
     },
     {
       path: '/',
-      name: 'Pacientes',
-      component: PacientesView
+      name: 'Patients',
+      component: PatientsView
+    },
+    {
+      path: '/patientDetail',
+      name: 'PatientsDetails',
+      component: PatientsDetailsView
     }
   ]
 })
@@ -32,6 +39,7 @@ router.beforeEach(async (to) => {
   const authRequired = !publicPages.includes(to.path);
   const authStore = useAuthStore();
 
+  console.log(!authStore.user)
   if (authRequired && !authStore.user) {
     authStore.returnUrl = to.fullPath;
     return '/login';
