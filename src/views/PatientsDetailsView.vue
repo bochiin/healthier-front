@@ -6,7 +6,6 @@ import grafico from '../assets/imgs/eletrocardiograma.png'
 import { MailOutline } from '@vicons/ionicons5';
 import { h } from 'vue';
 
-
 function renderIcon() {
     return h(MailOutline)
 }

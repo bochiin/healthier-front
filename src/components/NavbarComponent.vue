@@ -46,7 +46,12 @@ const menuOptions = [
         icon: renderIcon(AnalyticsOutline)
     },
     {
-        label: "Chat",
+        label: () => h(
+            RouterLink, {
+                to: '/chat'
+            },
+            { default: () => 'Chat' }
+        ),
         key: "chat",
         icon: renderIcon(ChatbubblesOutline)
     },

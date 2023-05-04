@@ -4,6 +4,7 @@ import LoginView from '../views/LoginView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import PatientsView  from '../views/PatientsView.vue'
 import PatientsDetailsView  from '../views/PatientsDetailsView.vue'
+import ChatView from '../views/ChatView.vue'
 
 
 import { useAuthStore } from '../stores/auth.store';
@@ -30,6 +31,11 @@ const router = createRouter({
       path: '/patientDetail',
       name: 'PatientsDetails',
       component: PatientsDetailsView
+    },
+    {
+      path: '/chat',
+      name: 'Chat',
+      component: ChatView
     }
   ]
 })
