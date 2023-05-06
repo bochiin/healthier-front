@@ -49,12 +49,10 @@
     import { NForm, NGrid, NGi, NFormItemGi, NInput, NButton, NSpace, NText, useMessage } from 'naive-ui' 
     import logo from '../assets/imgs/logo_nome_azul.svg'
     import { ref } from 'vue';
-    import { useUserStore } from '../stores/user.store';
+    import { useUserStore }  from '../stores/user.store';
 
     const formRef = ref(null)
     const message = useMessage();
-    const userStore = useUserStore()
-
 
     let formModel = ref({
         name: null,
@@ -120,7 +118,9 @@
                 }
             )
 
-            await userStore.register(json);
+            let userStore = useUserStore();
+
+            userStore.register(json);
 
             message.success("Cadastrado com sucesso.")     
         })

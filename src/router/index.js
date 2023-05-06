@@ -45,7 +45,6 @@ router.beforeEach(async (to) => {
   const authRequired = !publicPages.includes(to.path);
   const authStore = useAuthStore();
 
-  console.log(!authStore.user)
   if (authRequired && !authStore.user) {
     authStore.returnUrl = to.fullPath;
     return '/login';

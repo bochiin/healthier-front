@@ -4,7 +4,7 @@ import axios from 'axios'
 const baseUrl = `${import.meta.env.VITE_API_URL}`
 
 export const useUserStore = defineStore({
-    id: 'auth',
+    id: 'user',
     actions: {
         async register(user) {
             let response = axios.post(baseUrl + '/register', user, {
