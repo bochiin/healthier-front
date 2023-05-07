@@ -26,7 +26,12 @@
 
 
                 <n-form-item-gi :span="24" label="Confirmação de senha" path="confirmPassword">
-                    <n-input v-model:value="formModel.confirmPassword" placeholder="Insira a senha novamente" type="password"/>
+                    <n-space vertical>
+                        <n-input v-model:value="formModel.confirmPassword" placeholder="Insira a senha novamente" type="password"/>
+                        <n-text depth="3">
+                            A senha deve conter no mínimo 8 caracteres e ter no mínimo uma letra maíuscula, minúscula e um caractere especial.
+                        </n-text>    
+                    </n-space>
                 </n-form-item-gi>
      
                 <n-gi span="24" style="margin-top: 20px;">
@@ -109,19 +114,22 @@
             }
                 
 
-            let json = JSON.stringify(
-                {
+            let user = {
                     name: formModel.value.name,
                     surname: formModel.value.surname,
                     email: formModel.value.email,
                     password: formModel.value.confirmPassword
-                }
-            )
+            }
 
             let userStore = useUserStore();
 
-            userStore.register(json);
+            let response = await userStore.register(user);
 
+            if(!response.ok) {
+                message.create(response == "" || response instanceof Error ? "Erro ao cadastrar o usuário" : response) 
+                return
+            }
+                
             message.success("Cadastrado com sucesso.")     
         })
     }
