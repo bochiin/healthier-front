@@ -11,6 +11,50 @@ function renderIcon() {
 }
 
 </script>
+
+<script>
+    import Dygraph from 'dygraphs';
+
+    function getFormatedData(dataArray) {
+        var r = "date,rate\n";
+        for (var i = 0; i < dataArray.length; i++) {
+            r += dataArray[i].date;		      
+            r += "," + dataArray[i].rate;
+            r += "\n";
+        }
+        console.log(r)
+        return r;
+    }
+
+    Dygraph.onDOMready(function onDOMready() {
+        
+        fetch("http://localhost:8080/api/teste",{
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + JSON.parse(localStorage.getItem("user"))['token'],
+            }
+        }).then(function (response) {
+            return response.json();
+        }).then(function (data) {
+            g = new Dygraph(
+                document.getElementById("graphdiv"),
+                getFormatedData(data),
+                {
+                    title: 'Titulo', 
+                    width: 1100,
+                 }
+            );
+
+        }).catch(function (err) {
+            console.log('Fetch Error :-S', err);
+        });
+
+
+    });
+
+
+</script>   
+
 <template>
     <UserDescription />
     <n-space vertical class="monitoramento" style="width: fit-content;">
@@ -33,10 +77,7 @@ function renderIcon() {
                 Paciente monitorado a 3 anos e 5 meses
             </n-text>      
         </n-space>
-        <n-image
-            width="900"
-            :src="grafico"
-        />
+        <div id="graphdiv"></div>
     
         <n-space vertical align="end">
             <n-button color="#134880" block size="large">

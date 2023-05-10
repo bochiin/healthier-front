@@ -13,6 +13,7 @@
     "axios": "^1.3.5",
     "pinia": "^2.0.32",
     "vue": "^3.2.47",
+    "dygraphs": "^2.2.1",
     "vue-router": "^4.1.6"
   },
   "devDependencies": {
