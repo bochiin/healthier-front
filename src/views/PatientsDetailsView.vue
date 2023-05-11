@@ -27,8 +27,8 @@ function renderIcon() {
     }
 
     Dygraph.onDOMready(function onDOMready() {
-        
-        fetch("http://localhost:8080/api/teste",{
+
+        fetch("http://localhost:8080/api/getLast5MinutesECGRecord?" + new URLSearchParams({email: JSON.parse(localStorage.getItem("user"))['email']}),{
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': 'Bearer ' + JSON.parse(localStorage.getItem("user"))['token'],
