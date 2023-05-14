@@ -2,6 +2,7 @@
     import { NSpace, NAvatar, NText, NIcon, NDropdown, useMessage } from 'naive-ui';
     import avatar4 from '../assets/imgs/avatar4.png'
     import { ChevronDownOutline, NotificationsOutline } from '@vicons/ionicons5';
+    import { useAuthStore } from '../stores/auth.store'
 
     let message = useMessage()
 
@@ -21,6 +22,8 @@
         message.info(String(key));
     }
 
+    const authStore = useAuthStore();
+
 </script>
 
 <template>
@@ -32,7 +35,7 @@
             :src="avatar4"
         />
         <n-text strong>
-            Daniel Lopes
+            {{ authStore.user.name +  " " + authStore.user.surname }}
         </n-text>
         <n-dropdown trigger="click" :options="options" @select="handleSelect">
             <n-icon size="20" class="user-details" :component="ChevronDownOutline" />

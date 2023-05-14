@@ -2,7 +2,22 @@
     import { NSpace, NLayout, NInput, NLayoutSider, NH3, NList, NListItem, NText, NAvatar, NLayoutFooter, NButton, NScrollbar, NCard } from 'naive-ui'
     import { SendOutline } from '@vicons/ionicons5';
     import avatar1 from '../assets/imgs/avatar1.png'
-    import { h } from 'vue';
+
+    import { h, onMounted, ref } from 'vue';
+    import { useUserStore } from '../stores/user.store'
+    import { useAuthStore } from '../stores/auth.store';
+
+
+    let userStore = useUserStore()
+    let authStore = useAuthStore();
+    let users = ref([]);
+    let search = ref(null)
+    onMounted(async () => {
+        const usersResponse = await userStore.findAllUsers()
+
+        users.value = usersResponse.filter(user => user.email != authStore.user.email)
+    })
+
 
     function renderIcon() {
         return h(SendOutline)
@@ -16,20 +31,21 @@
         content-style="padding: 24px;"
         bordered
       >
+        <n-input v-model:value="search" type="text" placeholder="Buscar" />
+
         <n-h3>Chat</n-h3>
 
         <n-list hoverable clickable bordered>
-            <n-list-item>
+            <n-list-item v-for="user of users" v-bind:key="user.id">
                 <n-space align="center" justify="space-between">
                     <n-avatar
                         round
                         :size="42"
                         :src="avatar1"
                     />
-
                     <n-space vertical>
                         <n-text strong>
-                            Leticia Guimarães
+                            {{ user.name + " " + user.surname }}
                         </n-text> 
                         <n-text depth="2">
                             Bom dia

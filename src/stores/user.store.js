@@ -13,6 +13,9 @@ export const useUserStore = defineStore({
             } catch (error) {
                 return error
             }
+        },
+        async findAllUsers() {
+            return await fetchWrapper.get(baseUrl + '/api/users');
         }
     }
 })

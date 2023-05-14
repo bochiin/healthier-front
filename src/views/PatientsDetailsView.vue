@@ -1,19 +1,15 @@
 <script setup>
-import UserDescription from '../components/UserDescription.vue';
-import { NH3, NSpace, NAvatar, NText, NButton, NImage } from 'naive-ui';
-import avatar1 from '../assets/imgs/avatar1.png'
-import grafico from '../assets/imgs/eletrocardiograma.png'
-import { MailOutline } from '@vicons/ionicons5';
-import { h } from 'vue';
-
-function renderIcon() {
-    return h(MailOutline)
-}
-
-</script>
-
-<script>
+    import UserDescription from '../components/UserDescription.vue';
+    import { NH3, NSpace, NAvatar, NText, NButton } from 'naive-ui';
+    import avatar1 from '../assets/imgs/avatar1.png'
+    import { MailOutline } from '@vicons/ionicons5';
+    import { h } from 'vue';
     import Dygraph from 'dygraphs';
+
+
+    function renderIcon() {
+        return h(MailOutline)
+    }
 
     function getFormatedData(dataArray) {
         var r = "date,rate\n";
@@ -36,7 +32,7 @@ function renderIcon() {
         }).then(function (response) {
             return response.json();
         }).then(function (data) {
-            g = new Dygraph(
+            let g = new Dygraph(
                 document.getElementById("graphdiv"),
                 getFormatedData(data),
                 {
@@ -52,8 +48,8 @@ function renderIcon() {
 
     });
 
+</script>
 
-</script>   
 
 <template>
     <UserDescription />
