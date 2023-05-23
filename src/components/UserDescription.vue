@@ -34,7 +34,7 @@
             :size="48"
             :src="avatar4"
         />
-        <n-text strong>
+        <n-text v-if="authStore.user != null" strong>
             {{ authStore.user.name +  " " + authStore.user.surname }}
         </n-text>
         <n-dropdown trigger="click" :options="options" @select="handleSelect">

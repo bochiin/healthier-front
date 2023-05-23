@@ -118,18 +118,22 @@
                     name: formModel.value.name,
                     surname: formModel.value.surname,
                     email: formModel.value.email,
-                    password: formModel.value.confirmPassword
+                    password: formModel.value.password
             }
+
 
             let userStore = useUserStore();
 
             let response = await userStore.register(user);
 
-            if(!response.ok) {
+
+            if(!Object.keys(response).includes("email") && !response.ok) {
+                console.log("Aqui")
                 message.create(response == "" || response instanceof Error ? "Erro ao cadastrar o usuário" : response) 
                 return
             }
                 
+            console.log("Aqui 2")
             message.success("Cadastrado com sucesso.")     
         })
     }

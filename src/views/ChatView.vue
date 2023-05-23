@@ -6,14 +6,35 @@
     import { h, onMounted, ref } from 'vue';
     import { useUserStore } from '../stores/user.store'
     import { useAuthStore } from '../stores/auth.store';
+    import { useMessageStore } from '../stores/message.store';
 
 
     let userStore = useUserStore()
     let authStore = useAuthStore();
+    let messageStore = useMessageStore()
     let users = ref([]);
     let search = ref(null)
+    let user = ref(null)
+    let currentChat = ref()
+    let inputMessage = ref()
+
+    let mapChatLastMessage = new Map()
+
     onMounted(async () => {
         const usersResponse = await userStore.findAllUsers()
+
+
+        for(let user of usersResponse) {
+            let chat = await messageStore.findChatByIdsUsers(authStore.user.id, user.id)
+        
+            console.log(chat)
+
+            if(!chat)
+                mapChatLastMessage.set(user.id, "")
+            else
+                mapChatLastMessage.set(user.id, chat.messages[chat.messages.length - 1].message)
+            
+        }
 
         users.value = usersResponse.filter(user => user.email != authStore.user.email)
     })
@@ -22,6 +43,57 @@
     function renderIcon() {
         return h(SendOutline)
     }
+
+    async function selectUser(userChat) {
+        let chat = await messageStore.findChatByIdsUsers(authStore.user.id, userChat.id)
+    
+        if(!chat) {
+            chat = createChat(userChat)
+            await messageStore.createChat(chat)
+        }
+
+        currentChat.value = chat
+        user.value = userChat
+    }
+
+
+    function getJustifyContent(userMessage) {
+
+        return userMessage.id == authStore.user.id ? "start" : "end"
+    }
+    
+    function createChat(user) {
+        let doctor = {
+            id: authStore.user.id
+        }
+        
+        let chat = {
+            doctor,
+            pacient: user,
+            messages: []
+        }
+
+    
+        return chat
+    }
+
+    async function sendMessage() {        
+        let message = {
+            userSent : {
+                id: authStore.user.id
+            },
+            message: inputMessage.value,
+            chat: {
+                id: currentChat.value.id
+            }
+        }
+
+        await messageStore.sendMessage(message)
+
+        currentChat.value.messages.push(message)
+        inputMessage.value = ""
+    }
+
 
 </script>
 <template>
@@ -36,8 +108,8 @@
         <n-h3>Chat</n-h3>
 
         <n-list hoverable clickable bordered>
-            <n-list-item v-for="user of users" v-bind:key="user.id">
-                <n-space align="center" justify="space-between">
+            <n-list-item v-for="user of users" v-bind:key="user.id" v-on:click="selectUser(user)">
+                <n-space align="center" justify="start">
                     <n-avatar
                         round
                         :size="42"
@@ -48,121 +120,33 @@
                             {{ user.name + " " + user.surname }}
                         </n-text> 
                         <n-text depth="2">
-                            Bom dia
+                            {{ mapChatLastMessage.get(user.id) }}
                         </n-text>                           
                     </n-space>
                 </n-space>
             </n-list-item>
         </n-list>
       </n-layout-sider>
-      <n-layout style="background-color: #F3F3F3;">
+      <n-layout style="background-color: #F3F3F3;" v-if="user != null">
         
         <n-space style="background-color: white;padding: 20px;">
             <n-h3 style="margin: 0;">
-                Leticia Guimarães
+                {{ user.name + " " + user.surname }}
             </n-h3>
         </n-space>
        
         <n-scrollbar style="max-height: 90%; max-width: 60%; margin-left: 180px; margin-right: 180px; margin-top: 30px;" >
-            <n-space justify="start">
+            <n-space v-for="message of currentChat.messages" v-bind:key="message.id" :justify="getJustifyContent(message.userSent)">
                 <n-card>
-                    Bom dia
+                    {{ message.message }}
                 </n-card>
             </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-            <n-space justify="start">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-            <n-space justify="start">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-            <n-space justify="start">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-            <n-space justify="start">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="start">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="start">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="start">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-
-            <n-space justify="end">
-                <n-card>
-                    Bom dia
-                </n-card>
-            </n-space>
-            
-
         </n-scrollbar>
     
         <n-layout-footer style="bottom: 0; background-color: #F3F3F3; padding: 30px;" position="absolute" >
             <n-space :wrap-item="false" >
-                <n-input type="text" placeholder="Mensagem"  style="width: 80%;"/>
-                <n-button type="info" color="#134880" :render-icon="renderIcon"></n-button>
+                <n-input type="text" placeholder="Mensagem"  style="width: 80%;" v-model:value="inputMessage"/>
+                <n-button type="info" color="#134880" :render-icon="renderIcon" @click="sendMessage"></n-button>
             </n-space>
         </n-layout-footer>
 
