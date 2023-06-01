@@ -9,7 +9,7 @@ export const useUserStore = defineStore({
         async register(user) {
 
             try {
-                return await fetchWrapper.post(baseUrl + '/register', user);
+                return await fetchWrapper.post(baseUrl + '/registerDoctor', user);
             } catch (error) {
                 return error
             }

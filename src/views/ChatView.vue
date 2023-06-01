@@ -17,6 +17,7 @@
     let user = ref(null)
     let currentChat = ref()
     let inputMessage = ref()
+    let blockButton = ref(false)
 
     let mapChatLastMessage = new Map()
 
@@ -27,12 +28,16 @@
         for(let user of usersResponse) {
             let chat = await messageStore.findChatByIdsUsers(authStore.user.id, user.id)
         
-            console.log(chat)
-
             if(!chat)
                 mapChatLastMessage.set(user.id, "")
-            else
-                mapChatLastMessage.set(user.id, chat.messages[chat.messages.length - 1].message)
+            else {
+                if(chat.messages.length > 0) {
+                    mapChatLastMessage.set(user.id, chat.messages[chat.messages.length - 1].message)
+                } else {
+                    mapChatLastMessage.set(user.id, "")
+                }
+            }
+                
             
         }
 
@@ -52,19 +57,21 @@
             await messageStore.createChat(chat)
         }
 
+        console.log(chat)
+
         currentChat.value = chat
         user.value = userChat
     }
 
 
     function getJustifyContent(userMessage) {
-
         return userMessage.id == authStore.user.id ? "start" : "end"
     }
     
     function createChat(user) {
         let doctor = {
-            id: authStore.user.id
+            id: authStore.user.id,
+            type: 'doctor'
         }
         
         let chat = {
@@ -80,15 +87,20 @@
     async function sendMessage() {        
         let message = {
             userSent : {
-                id: authStore.user.id
+                id: authStore.user.id,
+                type: 'doctor'
             },
-            message: inputMessage.value,
+            content: inputMessage.value,
             chat: {
                 id: currentChat.value.id
             }
         }
 
+        blockButton.value = true
+
         await messageStore.sendMessage(message)
+
+        blockButton.value = false
 
         currentChat.value.messages.push(message)
         inputMessage.value = ""
@@ -138,7 +150,7 @@
         <n-scrollbar style="max-height: 90%; max-width: 60%; margin-left: 180px; margin-right: 180px; margin-top: 30px;" >
             <n-space v-for="message of currentChat.messages" v-bind:key="message.id" :justify="getJustifyContent(message.userSent)">
                 <n-card>
-                    {{ message.message }}
+                    {{ message.content }}
                 </n-card>
             </n-space>
         </n-scrollbar>
@@ -146,7 +158,7 @@
         <n-layout-footer style="bottom: 0; background-color: #F3F3F3; padding: 30px;" position="absolute" >
             <n-space :wrap-item="false" >
                 <n-input type="text" placeholder="Mensagem"  style="width: 80%;" v-model:value="inputMessage"/>
-                <n-button type="info" color="#134880" :render-icon="renderIcon" @click="sendMessage"></n-button>
+                <n-button type="info" color="#134880" :loading="blockButton" :render-icon="renderIcon" :disabled="blockButton" @click="sendMessage"></n-button>
             </n-space>
         </n-layout-footer>
 

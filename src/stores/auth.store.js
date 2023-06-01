@@ -13,7 +13,7 @@ export const useAuthStore = defineStore({
     }),
     actions: {
         async login(email, password) {
-            const user = await fetchWrapper.post(`${baseURL}/login`, { email, password })
+            const user = await fetchWrapper.post(`${baseURL}/login`, { email, password, type: 'doctor' })
             
             // update pinia state
             this.user = user
