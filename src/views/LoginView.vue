@@ -20,11 +20,6 @@
                     <n-button type="success" color="#134880" size="medium" :block="true" @click="submitForm">
                         Login
                     </n-button>
-                    <n-space justify="center" style="margin-top: 20px;">
-                        <n-text depth="1">
-                            Não tem uma conta? <router-link to="/register">Cadastre-se</router-link>
-                        </n-text>
-                    </n-space>
                 </n-gi>
 
             </n-grid>
@@ -33,7 +28,7 @@
     
 </template>
 <script setup>
-    import { NForm, NGrid, NGi, NFormItemGi, NInput, NButton, NSpace, NText, useMessage } from 'naive-ui' 
+    import { NForm, NGrid, NGi, NFormItemGi, NInput, NButton, useMessage } from 'naive-ui' 
     import logo from '../assets/imgs/logo_nome_azul.svg'
     import { ref } from 'vue';
     import { useAuthStore } from '../stores/auth.store';

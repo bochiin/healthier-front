@@ -5,7 +5,8 @@ import RegisterView from '../views/RegisterView.vue'
 import PatientsView  from '../views/PatientsView.vue'
 import PatientsDetailsView  from '../views/PatientsDetailsView.vue'
 import ChatView from '../views/ChatView.vue'
-
+import DoctorsView from '../views/DoctorsView.vue'
+import DoctorPatientAssociation  from '../views/DoctorPatientAssociation.vue'
 
 import { useAuthStore } from '../stores/auth.store';
 
@@ -18,9 +19,11 @@ const router = createRouter({
       component: LoginView
     },
     {
-      path: '/register',
+      path: '/registerDoctor/:userEdit?',
       name: 'Cadastro',
-      component: RegisterView
+      component: RegisterView,
+      props: route => ({ userEdit: parseInt(route.params.userEdit)}),
+
     },
     {
       path: '/',
@@ -36,12 +39,22 @@ const router = createRouter({
       path: '/chat',
       name: 'Chat',
       component: ChatView
+    },
+    {
+      path: '/doctors',
+      name: 'doctors',
+      component: DoctorsView
+    },
+    {
+      path: '/association',
+      name: 'association',
+      component: DoctorPatientAssociation
     }
   ]
 })
 
 router.beforeEach(async (to) => {
-  const publicPages = ['/login', '/register'];
+  const publicPages = ['/login'];
   const authRequired = !publicPages.includes(to.path);
   const authStore = useAuthStore();
 

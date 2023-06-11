@@ -24,6 +24,13 @@
 
     const authStore = useAuthStore();
 
+    function getUsername() {
+        if(authStore.user.type != 'DOCTOR')
+            return "Administrador"
+
+        return authStore.user.name +  " " + authStore.user.surname
+    }
+
 </script>
 
 <template>
@@ -34,12 +41,14 @@
             :size="48"
             :src="avatar4"
         />
-        <n-text v-if="authStore.user != null" strong>
-            {{ authStore.user.name +  " " + authStore.user.surname }}
-        </n-text>
-        <n-dropdown trigger="click" :options="options" @select="handleSelect">
-            <n-icon size="20" class="user-details" :component="ChevronDownOutline" />
-        </n-dropdown>
+        <div v-if="authStore.user != null">
+            <n-text strong>
+                {{ getUsername() }}
+            </n-text>
+            <n-dropdown v-if="authStore.user.userType == 'DOCTOR'" trigger="click" :options="options" @select="handleSelect">
+                <n-icon size="20" class="user-details" :component="ChevronDownOutline" />
+            </n-dropdown>
+        </div>
     </n-space>
 </template>
 
