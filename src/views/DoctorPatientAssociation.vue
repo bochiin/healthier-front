@@ -113,8 +113,6 @@
             
             let associationSaved = await associationDoctorPatientStore.associate(association)
 
-            console.log(associationSaved)
-
             associations.value.push(associationSaved)
 
             message.success("Associação realizada com sucesso.")

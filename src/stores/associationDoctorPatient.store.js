@@ -11,6 +11,9 @@ export const useAssociationDoctorPatientStore = defineStore({
         },
         async findAllAssociations() {
             return await fetchWrapper.get(`${baseURL}/api/associationDoctorPatient`)
+        },
+        async findAssociationsByIdDoctor(id) {
+            return await fetchWrapper.get(`${baseURL}/api/associationsDoctor/` + id)
         }
     }
 })

@@ -1,12 +1,13 @@
 <script setup>
 import { NCard, NSpace, NInput, NIcon, NSelect, NList, NListItem, NAvatar, NText, NButton } from 'naive-ui'
 import { SearchOutline } from "@vicons/ionicons5";
-import { ref } from 'vue';
-import avatar1 from '../assets/imgs/avatar1.png'
+import { onMounted, ref } from 'vue';
 import avatar2 from '../assets/imgs/avatar2.png'
-import avatar3 from '../assets/imgs/avatar3.png'
 import UserDescription from '../components/UserDescription.vue';
 import { useRouter } from 'vue-router';
+import { useAssociationDoctorPatientStore } from '../stores/associationDoctorPatient.store';
+import { useAuthStore } from '../stores/auth.store';
+import { getAge } from '../helpers/helperFunctions'
 
 const options = [
     {
@@ -26,10 +27,20 @@ const options = [
 
 const select = ref(null)
 const route = useRouter()
+const authStore = useAuthStore()
+const associationDoctorPatientStore = useAssociationDoctorPatientStore()
+const patients = ref([]);
 
-function consultPatient() {
-    route.push("/patientDetail")
+function consultPatient(id) {
+    route.push("/patientDetail/" + id)
 }
+
+onMounted(async () => {
+    let associactions = await associationDoctorPatientStore.findAllAssociations(authStore.user.id)
+
+    patients.value = associactions.map(association => association.patient)
+
+})
 
 </script>
 
@@ -39,54 +50,17 @@ function consultPatient() {
     <n-space vertical size="large" class="card-pacientes">
         <n-card size="huge" >
             <n-space justify="end">
+                <n-select v-model:value="select" :options="options" style="width: 200px;" placeholder="Filtros" />
                 <n-input placeholder="">
                     <template #prefix>
                         <n-icon :component="SearchOutline" />
                     </template>
                 </n-input>
-                <n-select v-model:value="select" :options="options" style="width: 200px;" placeholder="Filtros" />
             </n-space>
 
             <br/>
             <n-list hoverable clickable bordered>
-                <n-list-item>
-                    <n-space align="center" justify="space-between">
-                        <n-avatar
-                        round
-                        :size="48"
-                        :src="avatar1"
-                        />
-
-                        <n-space>
-                            <n-text strong>
-                                Leticia Guimarães
-                            </n-text>                            
-                        </n-space>
-
-                        <n-space>
-                            <n-text depth="3">
-                                43 anos
-                            </n-text>                            
-                        </n-space>
-
-                        <n-space>
-                            <n-space>
-                                <div id="circle"></div>
-                                <n-text strong>
-                                    Estável
-                                </n-text>     
-                            </n-space>                     
-                        </n-space>
-
-                        <n-space>
-                            <n-button type="success" color="#134880" size="medium" style="width: 200px;" @click="consultPatient()">
-                                Consultar
-                            </n-button>                           
-                        </n-space>
-                    </n-space>
-                   
-                </n-list-item>
-                <n-list-item>
+                <n-list-item v-for="patient of patients" :key="patient.id">
                     <n-space align="center" justify="space-between">
                         <n-avatar
                         round
@@ -96,64 +70,18 @@ function consultPatient() {
 
                         <n-space>
                             <n-text strong>
-                                Roberto Souza
+                                {{ patient.name + " " + patient.surname }}
                             </n-text>                            
                         </n-space>
 
                         <n-space>
                             <n-text depth="3">
-                                30 anos
+                                {{ getAge(patient.dateOfBirth) }}
                             </n-text>                            
                         </n-space>
 
                         <n-space>
-                            <n-space>
-                                <div id="circle"></div>
-                                <n-text strong>
-                                    Estável
-                                </n-text>     
-                            </n-space>                     
-                        </n-space>
-
-                        <n-space>
-                            <n-button type="success" color="#134880" size="medium" style="width: 200px;">
-                                Consultar
-                            </n-button>                           
-                        </n-space>
-                    </n-space>
-                   
-                </n-list-item>
-                <n-list-item>
-                    <n-space align="center" justify="space-between">
-                        <n-avatar
-                        round
-                        :size="48"
-                        :src="avatar3"
-                        />
-
-                        <n-space>
-                            <n-text strong>
-                                Márcio Nunes
-                            </n-text>                            
-                        </n-space>
-
-                        <n-space>
-                            <n-text depth="3">
-                                16 anos
-                            </n-text>                            
-                        </n-space>
-
-                        <n-space>
-                            <n-space>
-                                <div id="circle"></div>
-                                <n-text strong>
-                                    Estável
-                                </n-text>     
-                            </n-space>                     
-                        </n-space>
-
-                        <n-space>
-                            <n-button type="success" color="#134880" size="medium" style="width: 200px;">
+                            <n-button type="success" color="#134880" size="medium" style="width: 200px;" @click="consultPatient(patient.id)">
                                 Consultar
                             </n-button>                           
                         </n-space>

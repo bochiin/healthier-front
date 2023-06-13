@@ -31,9 +31,10 @@ const router = createRouter({
       component: PatientsView
     },
     {
-      path: '/patientDetail',
+      path: '/patientDetail/:patientId',
       name: 'PatientsDetails',
-      component: PatientsDetailsView
+      component: PatientsDetailsView,
+      props: route => ({ patientId: parseInt(route.params.patientId)})
     },
     {
       path: '/chat',
