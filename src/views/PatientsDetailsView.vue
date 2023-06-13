@@ -12,9 +12,9 @@
     }
 
     function getFormatedData(dataArray) {
-        var r = "date,rate\n";
+        var r = "time,rate\n";
         for (var i = 0; i < dataArray.length; i++) {
-            r += dataArray[i].date;		      
+            r += dataArray[i].time/1000; // Convertendo para segundos
             r += "," + dataArray[i].rate;
             r += "\n";
         }
