@@ -4,13 +4,14 @@
     import avatar1 from '../assets/imgs/avatar1.png'
 
     import { h, onMounted, ref } from 'vue';
-    import { useUserStore } from '../stores/user.store'
     import { useAuthStore } from '../stores/auth.store';
     import { useMessageStore } from '../stores/message.store';
+    import { useAssociationDoctorPatientStore } from '../stores/associationDoctorPatient.store';
+    import SockJS from 'sockjs-client'
+    import Stomp from 'webstomp-client'
 
-
-    let userStore = useUserStore()
     let authStore = useAuthStore();
+    const associationDoctorPatientStore = useAssociationDoctorPatientStore()
     let messageStore = useMessageStore()
     let users = ref([]);
     let search = ref(null)
@@ -19,13 +20,16 @@
     let inputMessage = ref()
     let blockButton = ref(false)
 
+    let stompClient;
+
     let mapChatLastMessage = new Map()
 
     onMounted(async () => {
-        const usersResponse = await userStore.findAllUsers()
+        let associactions = await associationDoctorPatientStore.findAllAssociations(authStore.user.id)
 
+        let patients = associactions.map(association => association.patient)
 
-        for(let user of usersResponse) {
+        for(let user of patients) {
             let chat = await messageStore.findChatByIdsUsers(authStore.user.id, user.id)
         
             if(!chat)
@@ -36,14 +40,24 @@
                 } else {
                     mapChatLastMessage.set(user.id, "")
                 }
-            }
-                
-            
+            }   
         }
 
-        users.value = usersResponse.filter(user => user.email != authStore.user.email)
-    })
+        users.value = patients
+    
+        let socket = new SockJS("http://localhost:8080/ws");
 
+        stompClient = Stomp.over(socket)
+        stompClient.connect({ username: authStore.user.email}, function() {
+            stompClient.subscribe('/chat/messages/' + authStore.user.email, function(message) {
+                let data = JSON.parse(message.body)
+
+                currentChat.value.messages.push(data)
+            })
+        })
+
+        window.addEventListener('beforeunload', () => socket.disconnect())
+    })
 
     function renderIcon() {
         return h(SendOutline)
@@ -56,8 +70,6 @@
             chat = createChat(userChat)
             await messageStore.createChat(chat)
         }
-
-        console.log(chat)
 
         currentChat.value = chat
         user.value = userChat
@@ -93,17 +105,19 @@
             content: inputMessage.value,
             chat: {
                 id: currentChat.value.id
-            }
+            },
+            timeSent: new Date()
         }
 
         blockButton.value = true
 
-        await messageStore.sendMessage(message)
-
+        stompClient.send("/app/sendMessage/" + currentChat.value.pacient.email, JSON.stringify(message))
+        
         blockButton.value = false
 
         currentChat.value.messages.push(message)
         inputMessage.value = ""
+
     }
 
 
@@ -143,13 +157,15 @@
         
         <n-space style="background-color: white;padding: 20px;">
             <n-h3 style="margin: 0;">
-                {{ user.name + " " + user.surname }}
+                {{ user.name + " " + user.surname}}
+
             </n-h3>
         </n-space>
        
         <n-scrollbar style="max-height: 90%; max-width: 60%; margin-left: 180px; margin-right: 180px; margin-top: 30px;" >
             <n-space v-for="message of currentChat.messages" v-bind:key="message.id" :justify="getJustifyContent(message.userSent)">
                 <n-card>
+
                     {{ message.content }}
                 </n-card>
             </n-space>
