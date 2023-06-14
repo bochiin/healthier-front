@@ -7,18 +7,6 @@
     import { usePatientStore } from '../stores/patients.store';
     import { getAge } from '../helpers/helperFunctions'
 
-
-    function getFormatedData(dataArray) {
-        var r = "time,rate\n";
-        for (var i = 0; i < dataArray.length; i++) {
-            r += dataArray[i].time/1000; // Convertendo para segundos
-            r += "," + dataArray[i].rate;
-            r += "\n";
-        }
-
-        return r;
-    }
-
     const props = defineProps({
         patientId: {
             type: Number,
@@ -67,6 +55,17 @@
 
     const currentPatient = ref({});
     const patientStore = usePatientStore()
+
+    function getECGDataFormated(dataArray) {
+        var r = "time,rate\n";
+        for (var i = 0; i < dataArray.length; i++) {
+            r += dataArray[i].time/1000; // Convertendo para segundos
+            r += "," + dataArray[i].rate;
+            r += "\n";
+        }
+
+        return r;
+    }
 
     function getDataSleepPeriodFormated(sleepPeriods) {
         let data = "Dia, Horas de sono\n"
@@ -145,30 +144,20 @@
             )
     })
 
+    onMounted(async () => {
 
- 
-    Dygraph.onDOMready(function onDOMready() {
+        let patient = await patientStore.findById(props.patientId)
 
-        fetch("http://localhost:8080/api/getLast5MinutesECGRecord?" + new URLSearchParams({email: JSON.parse(localStorage.getItem("user"))['email']}),{
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + JSON.parse(localStorage.getItem("user"))['token'],
-            }
-        }).then(function (response) {
-            return response.json();
-        }).then(function (data) {
-            let g = new Dygraph(
-                document.getElementById("graphdiv"),
-                getFormatedData(data),
-                {
-                    title: 'Titulo', 
-                    width: 1100,
-                 }
-            );
+        let ecgLastHour = await patientStore.findECGLastHour(props.patientId)
 
-        }).catch(function (err) {
-            console.log('Fetch Error :-S', err);
-        });
+        let h = new Dygraph(
+              document.getElementById("ecg-grav"),
+              getECGDataFormated(ecgLastHour),
+              {
+                title: 'Electrocardiograma última hora', 
+                width: 1100,
+              }
+          );
 
     })
 
@@ -209,10 +198,19 @@
                 Idade: {{ getAge(currentPatient.dateOfBirth) }}
                 <br/>
             </n-text>
-            
+        </n-space>
+
+        <n-space vertical style="padding-left: 30px;">
+
             <div id="sleep-period"></div>
+
             <br/>
             <div id="weight-historic"></div>
+            
+            <br/>
+            <div id="ecg-grav"></div>
+
+
         </n-space>
         
         <br/>

@@ -17,6 +17,9 @@ export const usePatientStore = defineStore({
         },
         async findWeights(id) {
             return await fetchWrapper.get(baseUrl + "/api/getWeight/" + id)
+        },
+        async findECGLastHour(id) {
+            return await fetchWrapper.get(baseUrl + "/api/getECGLastHour/" + id)
         }
     }
 })
