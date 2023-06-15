@@ -2,7 +2,7 @@
 import { NCard, NSpace, NInput, NIcon, NSelect, NList, NListItem, NAvatar, NText, NButton } from 'naive-ui'
 import { SearchOutline } from "@vicons/ionicons5";
 import { onMounted, ref } from 'vue';
-import avatar2 from '../assets/imgs/avatar2.png'
+import avatarPatient from '../assets/imgs/ic_user_default_patient.png'
 import UserDescription from '../components/UserDescription.vue';
 import { useRouter } from 'vue-router';
 import { useAssociationDoctorPatientStore } from '../stores/associationDoctorPatient.store';
@@ -65,7 +65,7 @@ onMounted(async () => {
                         <n-avatar
                         round
                         :size="48"
-                        :src="avatar2"
+                        :src="avatarPatient"
                         />
 
                         <n-space>
