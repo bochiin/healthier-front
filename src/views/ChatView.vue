@@ -1,7 +1,7 @@
 <script setup>
     import { NSpace, NLayout, NInput, NLayoutSider, NH3, NList, NListItem, NText, NAvatar, NLayoutFooter, NButton, NScrollbar, NCard } from 'naive-ui'
     import { SendOutline } from '@vicons/ionicons5';
-    import avatar1 from '../assets/imgs/avatar1.png'
+    import avatar1 from '../assets/imgs/ic_user_default_patient.png'
 
     import { h, onMounted, ref } from 'vue';
     import { useAuthStore } from '../stores/auth.store';

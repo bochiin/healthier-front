@@ -1,6 +1,6 @@
 <script setup>
     import { NSpace, NAvatar, NText, NIcon, NDropdown, useMessage } from 'naive-ui';
-    import avatar4 from '../assets/imgs/avatar4.png'
+    import avatarDoctor from '../assets/imgs/ic_user_default_doctor.png'
     import { ChevronDownOutline, NotificationsOutline } from '@vicons/ionicons5';
     import { useAuthStore } from '../stores/auth.store'
 
@@ -39,7 +39,7 @@
         <n-avatar
             round
             :size="48"
-            :src="avatar4"
+            :src="avatarDoctor"
         />
         <div v-if="authStore.user != null">
             <n-text strong>

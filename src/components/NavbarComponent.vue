@@ -75,11 +75,11 @@ const menuOptions = [
         key: "home",
         icon: renderIcon(HomeOutline)
     },
-    {
-        label: "Estatísticas",
-        key: "statistics",
-        icon: renderIcon(AnalyticsOutline)
-    },
+    // {
+    //     label: "Estatísticas",
+    //     key: "statistics",
+    //     icon: renderIcon(AnalyticsOutline)
+    // },
     {
         label: () => h(
             RouterLink, {
