@@ -190,13 +190,15 @@
                 await doctorStore.editDoctor(user)
             }
             
-            if(!Object.keys(response).includes("email") && !response.ok) {
+            if(response != null 
+                && !Object.keys(response).includes("email") 
+                && !response.ok) {
                 message.create(response == "" || response instanceof Error ? "Erro ao cadastrar o usuário" : response) 
                 return
             }
                 
 
-            router.push("/admHome")
+            router.push("/doctors")
         })
     }
 

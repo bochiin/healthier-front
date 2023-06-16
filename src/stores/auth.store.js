@@ -14,7 +14,7 @@ export const useAuthStore = defineStore({
     actions: {
         async login(email, password) {
             const user = await fetchWrapper.post(`${baseURL}/login`, { email, password, type: 'doctor' })
-            
+
             // update pinia state
             this.user = user
 
@@ -22,7 +22,7 @@ export const useAuthStore = defineStore({
             localStorage.setItem('user', JSON.stringify(this.user))
 
             // redirect to previous url or default to home page
-            router.push(this.returnUrl || '/admHome');
+            router.push(this.returnUrl || (user.type == 'DOCTOR' ? '/' : '/doctors'));
         },
 
         logout() {

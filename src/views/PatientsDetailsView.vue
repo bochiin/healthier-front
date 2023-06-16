@@ -33,7 +33,7 @@
 
         // Find the minimum separation between x-values.
         // This determines the bar width.
-        var min_sep = Infinity;
+        var min_sep = 20;
         for (let i = 1; i < points.length; i++) {
           var sep = points[i].canvasx - points[i - 1].canvasx;
           if (sep < min_sep) min_sep = sep;
@@ -79,6 +79,8 @@
 
             data += getDateFormated(dateStart) + "," + hours +"\n"
         }
+
+        console.log(data)
 
         return data
     }
@@ -145,9 +147,6 @@
     })
 
     onMounted(async () => {
-
-        let patient = await patientStore.findById(props.patientId)
-
         let ecgLastHour = await patientStore.findECGLastHour(props.patientId)
 
         let h = new Dygraph(

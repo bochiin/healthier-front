@@ -70,7 +70,11 @@
             let email = formModel.value.email
             let password = formModel.value.password
 
-            authStore.login(email, password)
+            try {
+                await authStore.login(email, password)
+            } catch(ignored) {
+                message.error("Usuário/senha inválida")
+            }         
         })
     }
 
