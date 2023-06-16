@@ -71,13 +71,17 @@
             await messageStore.createChat(chat)
         }
 
+        let messagesSorted = chat.messages.sort((a, b) => a.id - b.id)
+        chat.messages = messagesSorted
+        console.log(messagesSorted)
+
         currentChat.value = chat
         user.value = userChat
     }
 
 
     function getJustifyContent(userMessage) {
-        return userMessage.id == authStore.user.id ? "start" : "end"
+        return userMessage.id == authStore.user.id ? "end" : "start"
     }
     
     function createChat(user) {
@@ -171,7 +175,7 @@
             </n-space>
         </n-scrollbar>
     
-        <n-layout-footer style="bottom: 0; background-color: #F3F3F3; padding: 30px;" position="absolute" >
+        <n-layout-footer style="bottom: 0; background-color: #F3F3F3; padding: 10px;" position="absolute" >
             <n-space :wrap-item="false" >
                 <n-input type="text" placeholder="Mensagem"  style="width: 80%;" v-model:value="inputMessage"/>
                 <n-button type="info" color="#134880" :loading="blockButton" :render-icon="renderIcon" :disabled="blockButton" @click="sendMessage"></n-button>

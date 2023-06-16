@@ -1,7 +1,7 @@
 <script setup>
     import UserDescription from '../components/UserDescription.vue';
     import { NH3, NSpace, NAvatar, NText } from 'naive-ui';
-    import avatar1 from '../assets/imgs/avatar1.png'
+    import avatarPatient from '../assets/imgs/ic_user_default_patient.png'
     import { onMounted, ref } from 'vue';
     import Dygraph from 'dygraphs';
     import { usePatientStore } from '../stores/patients.store';
@@ -33,7 +33,7 @@
 
         // Find the minimum separation between x-values.
         // This determines the bar width.
-        var min_sep = 20;
+        var min_sep = 30;
         for (let i = 1; i < points.length; i++) {
           var sep = points[i].canvasx - points[i - 1].canvasx;
           if (sep < min_sep) min_sep = sep;
@@ -58,6 +58,7 @@
 
     function getECGDataFormated(dataArray) {
         var r = "time,rate\n";
+        console.log(dataArray)
         for (var i = 0; i < dataArray.length; i++) {
             r += dataArray[i].time/1000; // Convertendo para segundos
             r += "," + dataArray[i].rate;
@@ -153,7 +154,7 @@
               document.getElementById("ecg-grav"),
               getECGDataFormated(ecgLastHour),
               {
-                title: 'Electrocardiograma última hora', 
+                title: 'Electrocardiograma últimos 5 minutos', 
                 width: 1100,
               }
           );
@@ -186,7 +187,7 @@
             <n-avatar
                 round
                 :size="48"
-                :src="avatar1"
+                :src="avatarPatient"
             />
             <n-text strong style="font-size: large;">
                 {{ currentPatient.name + " " + currentPatient.surname }}
@@ -205,7 +206,7 @@
 
             <br/>
             <div id="weight-historic"></div>
-            
+
             <br/>
             <div id="ecg-grav"></div>
 
